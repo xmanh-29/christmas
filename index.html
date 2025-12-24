@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Christmas Trend Maker</title>
+<style>
+    body { background:#111; color:white; text-align:center; font-family:sans-serif; }
+    canvas { margin-top:20px; border-radius:20px; box-shadow:0 0 25px #fff5; }
+    .frame {
+        padding:20px;
+        background:#222;
+        border-radius:25px;
+        box-shadow:0 15px 40px rgba(0,0,0,0.6);
+        display:inline-block;
+    }
+</style>
+</head>
+<body>
+
+<h1>✨ Trend Christmas Photo Maker 🎄</h1>
+<input type="file" id="upload" accept="image/*">
+
+<div class="frame">
+    <canvas id="c"></canvas>
+</div>
+
+<script>
+let canvas = document.getElementById("c");
+let ctx = canvas.getContext("2d");
+
+document.getElementById("upload").onchange = function(e){
+    let file = e.target.files[0];
+    let img = new Image();
+    img.onload = () => renderImage(img);
+    img.src = URL.createObjectURL(file);
+};
+
+function renderImage(img) {
+    canvas.width = img.width + 40;
+    canvas.height = img.height + 40;
+
+    // 3D frame background
+    ctx.fillStyle = "#333";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Insert image
+    ctx.drawImage(img, 20, 20);
+
+    // Snow effect
+    for (let i=0; i<250; i++){
+        ctx.fillStyle = "rgba(255,255,255," + Math.random() + ")";
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height;
+        let r = Math.random() * 4 + 1;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI*2);
+        ctx.fill();
+    }
+
+    // Color particles
+    const colors = ["#ff4444", "#44ff44", "#4488ff", "#ffdd00", "#ff00aa"];
+    for (let i=0; i<300; i++){
+        ctx.fillStyle = colors[Math.floor(Math.random()*colors.length)];
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height;
+        let r = Math.random() * 5 + 2;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI*2);
+        ctx.fill();
+    }
+}
+</script>
+
+</body>
+</html>
